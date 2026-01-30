@@ -62,8 +62,8 @@ if (form) {
         console.log(data2);
         console.log(error2);
         
-        // window.location.href = 'https://mustafa-raza-26.github.io/login.html'
-        window.location.href = '/login.html'
+        window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+        //window.location.href = '/login.html'
     })
 }
 
@@ -86,23 +86,21 @@ if (loginForm) {
         }
         else{
             console.log(data);
-            // window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+            window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
             alert('You login')
-            window.location.href = '/dashboard.html'
             
         }
         
         loginEmail.value = ''
         loginPassword.value = ''
 
-        // window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+        window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
         // window.location.href = '/dashboard.html'
     })
 }
 
 
-// if (window.location.pathname == 'https://mustafa-raza-26.github.io/dashboard.html') {
-if (window.location.pathname == '/dashboard.html') {
+if (window.location.pathname == 'https://mustafa-raza-26.github.io/dashboard.html') {
     window.onload = async () => {
         const { data, error } = await client.auth.getSession()
         // console.log(data.session);
@@ -117,8 +115,7 @@ if (window.location.pathname == '/dashboard.html') {
         
         logoutBtn.addEventListener('click', async () => {
             const { error } = await client.auth.signOut()
-            // window.location.href = 'https://mustafa-raza-26.github.io/login.html'
-            window.location.href = '/login.html'
+            window.location.href = 'https://mustafa-raza-26.github.io/login.html
         })
     }
 }
@@ -129,7 +126,7 @@ if (resetPassword) {
         e.preventDefault();
         
         const { data, error } = await client.auth.resetPasswordForEmail(loginEmail.value, {
-        redirectTo: 'http://127.0.0.1:5500/updatePassword.html',
+        redirectTo: 'https://mustafa-raza-26.github.io/updatePassword.html',
         })
         if (error) {
             console.log('error', error.message);
