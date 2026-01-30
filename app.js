@@ -1,6 +1,6 @@
 const supabaseUrl = 'https://qqgjdalywbvibvvgwvkf.supabase.co';
 const supabaseKey = 'sb_publishable_9RlJxkVD9-n85tF-MOVxwg_gvtMxtRv';
-const client = supabase.createClient(supabaseUrl,supabaseKey)
+const client = supabase.createClient(supabaseUrl,supabaseKey);  
 
 let userName = document.getElementById('name');
 let email = document.getElementById('email');
@@ -10,6 +10,7 @@ let form = document.getElementById('form');
 let loginForm = document.getElementById('loginForm');
 let logoutBtn = document.getElementById('LogoutBtn');
 let displayName = document.getElementById('idName');
+let resetPassword = document.getElementById('reset');
 
 if (form) {
     form.addEventListener('submit', async (e) => {
@@ -61,7 +62,8 @@ if (form) {
         console.log(data2);
         console.log(error2);
         
-        window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+        // window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+        window.location.href = '/login.html'
     })
 }
 
@@ -80,28 +82,33 @@ if (loginForm) {
         })
         if (error) {
             console.log('error',error.message);
+            alert('error.message')
         }
         else{
             console.log(data);
-            window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+            // window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+            alert('You login')
+            window.location.href = '/dashboard.html'
             
         }
         
         loginEmail.value = ''
         loginPassword.value = ''
 
-        alert('you login')
-        window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+        // window.location.href = 'https://mustafa-raza-26.github.io/dashboard.html'
+        // window.location.href = '/dashboard.html'
     })
 }
 
 
-if (window.location.pathname == 'https://mustafa-raza-26.github.io/dashboard.html') {
+// if (window.location.pathname == 'https://mustafa-raza-26.github.io/dashboard.html') {
+if (window.location.pathname == '/dashboard.html') {
     window.onload = async () => {
         const { data, error } = await client.auth.getSession()
         // console.log(data.session);
         if (!data.session) {
-            window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+            // window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+            window.location.href = '/login.html'
         }
         
         let id = data.session.user.user_metadata.full_name
@@ -110,7 +117,24 @@ if (window.location.pathname == 'https://mustafa-raza-26.github.io/dashboard.htm
         
         logoutBtn.addEventListener('click', async () => {
             const { error } = await client.auth.signOut()
-            window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+            // window.location.href = 'https://mustafa-raza-26.github.io/login.html'
+            window.location.href = '/login.html'
         })
     }
+}
+
+
+if (resetPassword) {
+    resetPassword.addEventListener('click', async (e) => {
+        e.preventDefault();
+        
+        const { data, error } = await client.auth.resetPasswordForEmail(loginEmail.value, {
+        redirectTo: 'http://127.0.0.1:5500/updatePassword.html',
+        })
+        if (error) {
+            console.log('error', error.message);
+        }else{
+            console.log('data', data); 
+        }
+    })
 }
